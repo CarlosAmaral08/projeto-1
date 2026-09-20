@@ -29,6 +29,24 @@ const journey = [
   },
 ];
 
+const usageSteps = [
+  {
+    number: "01",
+    title: "Instale a extensão",
+    text: "Instale a Privora pela Chrome Web Store.",
+  },
+  {
+    number: "02",
+    title: "Abra uma política",
+    text: "Abra a política de privacidade de um site que você deseja compreender.",
+  },
+  {
+    number: "03",
+    title: "Peça a análise",
+    text: "Abra a Privora e solicite a análise. A extensão organiza o conteúdo em informações mais fáceis de consultar.",
+  },
+];
+
 const portalFeatures = [
   "Visualizar o identificador, as datas e os eventos associados à sua sessão",
   "Conhecer direitos e testar seus conhecimentos no conteúdo educativo e no quiz",
@@ -311,6 +329,34 @@ export function Home() {
           </div>
           <p className="concept-caption">Documento original → informações estruturadas → escolhas mais claras.</p>
         </div>
+      </section>
+
+      <section className="how-to-section home-section" aria-labelledby="how-to-title">
+        <div className="section-heading centered-heading">
+          <span className="section-kicker">Na prática</span>
+          <h2 id="how-to-title">Como usar a Privora?</h2>
+        </div>
+
+        <div className="journey-flow">
+          {usageSteps.map((step, index) => (
+            <article className="journey-step" key={step.title}>
+              <div className="journey-step-top">
+                <span>{step.number}</span>
+                {index < usageSteps.length - 1 && <span className="journey-line" aria-hidden="true" />}
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <aside className="no-tracking-note usage-note">
+          <span aria-hidden="true">✓</span>
+          <p>
+            A análise só acontece quando você solicita. A Privora não monitora sua navegação geral, mantém a
+            fonte original acessível e não substitui orientação jurídica.
+          </p>
+        </aside>
       </section>
 
       <section className="privacy-design-section home-section" aria-labelledby="privacy-design-title">

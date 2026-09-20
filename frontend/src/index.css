@@ -1164,6 +1164,17 @@ blockquote {
   font-size: 0.9rem;
 }
 
+.usage-note {
+  max-width: 780px;
+  margin: 3rem auto 0;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.usage-note p {
+  color: var(--text-secondary);
+}
+
 .transparency-section {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(480px, 1.18fr);
